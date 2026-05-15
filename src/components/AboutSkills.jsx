@@ -1,7 +1,23 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FiUser, FiPhone, FiMail, FiBriefcase } from "react-icons/fi";
-import { SiPostman, SiAmazonwebservices, SiSupabase, SiPostgresql, SiNextdotjs, SiGithub, SiFigma, SiSass, SiTypescript } from "react-icons/si";
+import {
+  SiPostman,
+  SiAmazonwebservices,
+  SiSupabase,
+  SiPostgresql,
+  SiNextdotjs,
+  SiGithub,
+  SiFigma,
+  SiSass,
+  SiTypescript,
+  SiCss3,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiSolidity,
+  SiMongodb,
+  SiDocker,
+} from "react-icons/si";
 
 const AboutSkills = () => {
   // Animation variants
@@ -64,36 +80,36 @@ const AboutSkills = () => {
                 whileInView="visible"
                 viewport={{ once: true }}
               >
-                                <motion.div className="info-box" variants={fadeIn}>
-                  <FiBriefcase className="text-primary text-xl" />
+                <motion.div className="info-box" variants={fadeIn}>
+                  <FiBriefcase className="info-box-icon text-primary text-xl" aria-hidden />
                   <span>
-                     Senior Full Stack Developer at <a href="https://vulcantech.co" target="_blank" rel="noreferrer">Vulcantech.co</a>
+                    Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
                   </span>
                 </motion.div>
 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiUser className="text-primary text-xl" />
-                  <span> Muhammad Naeem Ashraf</span>
+                  <FiUser className="info-box-icon text-primary text-xl" aria-hidden />
+                  <span>Muhammad Naeem Ashraf</span>
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiPhone className="text-primary text-xl" />
-                  <span> +92-303-3288667</span>
+                  <FiPhone className="info-box-icon text-primary text-xl" aria-hidden />
+                  <span>+92-303-3288667</span>
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiMail className="text-primary text-xl" /> 
+                  <FiMail className="info-box-icon text-primary text-xl" aria-hidden />
                   <span>
-                    <a href="mailto:naeemashrafpansota@gmail.com">
-                       ngs.naeemashraf@gmail.com
+                    <a href="mailto:ngs.naeemashraf@gmail.com">
+                      ngs.naeemashraf@gmail.com
                     </a>
                   </span>
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiBriefcase className="text-primary text-xl" />
+                  <FiBriefcase className="info-box-icon text-primary text-xl" aria-hidden />
                   <span>
-                    Senior Full Stack Developer at <a href="https://vulcantech.co" target="_blank" rel="noreferrer">Vulcantech.co</a>
+                    Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
                   </span>
                 </motion.div>
               </motion.div>
@@ -137,6 +153,12 @@ const AboutSkills = () => {
                     <i className="bx bxl-html5"></i>
                   </div>
                 </motion.div>
+
+                <motion.div className="bars-box compact" variants={fadeIn}>
+                  <div className="skill-icon">
+                    <SiCss3 />
+                  </div>
+                </motion.div>
                 
                 <motion.div className="bars-box compact" variants={fadeIn}>
                   <div className="skill-icon">
@@ -158,13 +180,19 @@ const AboutSkills = () => {
                 
                 <motion.div className="bars-box compact" variants={fadeIn}>
                   <div className="skill-icon">
-                    <i className="bx bx-code-block"></i>
+                    <SiSolidity />
                   </div>
                 </motion.div>
                 
                 <motion.div className="bars-box compact" variants={fadeIn}>
                   <div className="skill-icon">
-                    <i className="bx bx-link"></i>
+                    <SiNodedotjs />
+                  </div>
+                </motion.div>
+
+                <motion.div className="bars-box compact" variants={fadeIn}>
+                  <div className="skill-icon">
+                    <SiTailwindcss />
                   </div>
                 </motion.div>
                 
@@ -194,13 +222,13 @@ const AboutSkills = () => {
                 
                 <motion.div className="bars-box compact" variants={fadeIn}>
                   <div className="skill-icon">
-                    <i className="bx bxs-data"></i>
+                    <SiMongodb />
                   </div>
                 </motion.div>
                 
                 <motion.div className="bars-box compact" variants={fadeIn}>
                   <div className="skill-icon">
-                    <i className="bx bx-cloud"></i>
+                    <SiDocker />
                   </div>
                 </motion.div>
                 

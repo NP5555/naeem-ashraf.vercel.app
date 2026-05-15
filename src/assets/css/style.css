@@ -349,12 +349,22 @@ header {
 
 .information .info-box {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 1.5rem;
   padding: 1rem;
   border-radius: 0.5rem;
   background: rgba(255, 255, 255, 0.05);
   transition: var(--transition);
+}
+
+/* React Icons render SVGs — margin on `i` did not apply; keep icon column fixed */
+.information .info-box .info-box-icon {
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.2rem;
+  color: var(--primary);
 }
 
 .information .info-box:hover {
@@ -369,8 +379,12 @@ header {
 }
 
 .information .info-box span {
+  flex: 1;
+  min-width: 0;
   font-weight: 500;
   color: var(--light-text);
+  line-height: 1.5;
+  word-break: break-word;
 }
 
 .information .info-box span a {
@@ -380,6 +394,24 @@ header {
 
 .information .info-box span a:hover {
   color: var(--primary);
+}
+
+@media (min-width: 768px) {
+  .information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .information .info-box {
+    margin-bottom: 0;
+  }
+
+  /* Fifth card alone on last row: use full width so it doesn’t look orphaned */
+  .information .info-box:nth-child(5):last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Skills Section */
@@ -760,19 +792,33 @@ form textarea {
     margin-bottom: 1.5rem;
   }
   
+  /* 3-column grid on phones so skill tiles stay compact (less vertical scroll) */
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
   }
-  
+
   .bars-box {
     padding: 1.2rem;
   }
-  
+
+  .bars-box.compact {
+    padding: 0.5rem;
+  }
+
   .skill-icon {
     width: 3rem;
     height: 3rem;
     font-size: 1.5rem;
     margin-right: 1rem;
+  }
+
+  .compact .skill-icon {
+    font-size: clamp(1.15rem, 4.5vw, 1.65rem);
+  }
+
+  .bars-box.compact:hover {
+    transform: translateY(-4px);
   }
 }
 
