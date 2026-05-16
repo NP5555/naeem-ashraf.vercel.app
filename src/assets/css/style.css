@@ -537,9 +537,84 @@ header {
 .postgres-bar { width: 83%; }
 .nextjs-bar { width: 90%; }
 
-/* Projects Section */
-.projects {
+/* AI & LLMs Section */
+.ai-expertise {
   background: var(--dark-surface);
+}
+
+.ai-expertise-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ai-expertise-lead {
+  text-align: center;
+  font-size: var(--p-font);
+  line-height: 1.85;
+  color: var(--muted-text);
+  margin: 0 auto 2rem;
+  max-width: 44rem;
+}
+
+.ai-expertise-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: 52rem;
+}
+
+@media (min-width: 640px) {
+  .ai-expertise-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ai-expertise-highlights li {
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.95rem;
+  color: var(--light-text);
+  line-height: 1.55;
+}
+
+.ai-expertise-highlights li strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.ai-expertise-icon-wrap {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.ai-llm-icon-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .ai-expertise-icon-wrap {
+    max-width: 32rem;
+  }
+
+  .ai-llm-icon-grid {
+    gap: 1rem;
+  }
+}
+
+/* Projects Section (slate band alternating with AI section) */
+.projects {
+  background: var(--dark-bg);
 }
 
 /* Contact Section */

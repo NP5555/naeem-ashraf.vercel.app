@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { SiMedium, SiUpwork } from "react-icons/si";
 import AboutSkills from "./AboutSkills";
+import AiExpertise from "./AiExpertise";
 import "../assets/css/style.css";
 
 // Images
@@ -250,6 +251,11 @@ const Portfolio = () => {
                 </a>
               </li>
               <li>
+                <a href="#ai" className={activeSection === "ai" ? "active" : ""}>
+                  AI
+                </a>
+              </li>
+              <li>
                 <a href="#projects" className={activeSection === "projects" ? "active" : ""}>
                   Projects
                 </a>
@@ -333,6 +339,9 @@ const Portfolio = () => {
 
           {/* ABOUT & SKILLS COMBINED */}
           <AboutSkills />
+
+          {/* AI & LLMs */}
+          <AiExpertise />
 
           {/* PROJECTS */}
           <section className="projects" id="projects">
