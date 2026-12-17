@@ -537,16 +537,22 @@ section {
   font-size: 0.98rem;
 }
 
-.home-img {
+.home-img-wrap {
   position: relative;
   z-index: 1;
+  flex-shrink: 0;
+}
+
+.home-img {
+  position: relative;
   width: 340px;
   max-width: 42vw;
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  flex-shrink: 0;
+  background: #0C0C0C;
+  isolation: isolate;
 }
 
 .home-img img {
@@ -555,8 +561,56 @@ section {
   object-fit: cover;
 }
 
-.home-img canvas {
-  pointer-events: none !important;
+/* Animated orbit rings + status badge around the photo */
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-ring-1 {
+  inset: -14px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  animation: spin 22s linear infinite;
+}
+
+.hero-ring-2 {
+  inset: -30px;
+  border: 1px solid rgba(63, 63, 70, 0.55);
+  border-top-color: rgba(250, 250, 250, 0.7);
+  animation: spin 14s linear infinite reverse;
+}
+
+.hero-badge {
+  position: absolute;
+  bottom: 18px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  background: rgba(12, 12, 12, 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 /* Section headings */
@@ -849,6 +903,316 @@ section {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ============================================================
+   Motion: WebGL backdrop, marquee, stats, hero & cards
+   ============================================================ */
+
+/* Fixed WebGL canvas behind all content */
+.webgl-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.webgl-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 65% at 50% 45%, transparent 20%, rgba(0, 0, 0, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Thin scroll progress bar at the very top */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #FAFAFA, #94A3B8);
+  transform-origin: 0 50%;
+  z-index: 100;
+}
+
+/* Keep sections above the WebGL layer, let it show through */
+section,
+.about-skills-combined,
+.ai-expertise,
+.sprint-stats {
+  background: transparent;
+}
+
+.home-text,
+.projects .grid,
+.heading,
+.contact-form,
+.combined-sections-container,
+.ai-expertise-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero per-letter reveal */
+.hero-name {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.hero-letter {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero-roles {
+  min-height: 1.6em;
+  margin-bottom: 1.25rem;
+}
+
+.rotating-roles {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rotating-role {
+  display: inline-block;
+  color: var(--color-foreground);
+  border-bottom: 2px solid rgba(250, 250, 250, 0.4);
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.hero-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-foreground);
+  transform: translateY(-2px);
+}
+
+.hero-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+.hero-scroll-line {
+  position: relative;
+  width: 60px;
+  height: 1px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-foreground);
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* Infinite tech marquee */
+.marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(63, 63, 70, 0.5);
+  border-bottom: 1px solid rgba(63, 63, 70, 0.5);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-muted-foreground);
+  opacity: 0.6;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Delivery sprint stats band */
+.sprint-stats {
+  position: relative;
+  z-index: 2;
+  padding: 5.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sprint-stats-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sprint-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  margin-bottom: 0.8rem;
+}
+
+.sprint-stats-head h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 auto;
+}
+
+/* Per-word reveal masks */
+.reveal-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-right: 0.28em;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.sprint-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.sprint-stat {
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: rgba(12, 12, 12, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.sprint-stat:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-muted-foreground);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #FAFAFA 30%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.45;
+}
+
+/* Header must stay above the fixed WebGL layer */
+header {
+  z-index: 60;
+}
+
+@media (max-width: 1024px) {
+  .hero-name {
+    justify-content: center;
+  }
+
+  .hero-scroll-hint {
+    justify-content: center;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+}
+
+/* Project placeholders and readable card text */
+.project-placeholder-title {
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  text-align: center;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* 3D tilt wrapper for project cards */
+.tilt-card {
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.projects .card .tilt-card > * {
+  backface-visibility: hidden;
 }
 
 /* Responsive */

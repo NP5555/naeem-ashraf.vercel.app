@@ -1,8 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { FiArrowUpRight, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { SiMedium, SiUpwork } from 'react-icons/si';
 import { DoubleSide } from 'three';
 import AboutSkills from './components/AboutSkills';
@@ -23,38 +32,217 @@ import dappImg from './assets/img/dapp.jpg';
 
 import './index.css';
 
-// WebGL scene content
-const WebGLScene = () => {
+// Full-viewport animated WebGL background: drifting particle field + wireframe objects
+const PARTICLE_COUNT = 1800;
+
+const ParticleField = () => {
+  const pointsRef = useRef(null);
+  const meshRef = useRef(null);
+  const knotRef = useRef(null);
+
+  const { positions, colors } = useMemo(() => {
+    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    const colors = new Float32Array(PARTICLE_COUNT * 3);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const i3 = i * 3;
+      positions[i3] = (Math.random() - 0.5) * 40;
+      positions[i3 + 1] = (Math.random() - 0.5) * 26;
+      positions[i3 + 2] = (Math.random() - 0.5) * 24 - 4;
+      const brightness = 0.25 + Math.random() * 0.75;
+      colors[i3] = brightness;
+      colors[i3 + 1] = brightness;
+      colors[i3 + 2] = brightness;
+    }
+    return { positions, colors };
+  }, []);
+
+  useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
+    const { pointer } = state;
+    if (pointsRef.current) {
+      pointsRef.current.rotation.y = t * 0.035 + pointer.x * 0.25;
+      pointsRef.current.rotation.x = Math.sin(t * 0.08) * 0.12 - pointer.y * 0.18;
+    }
+    if (meshRef.current) {
+      meshRef.current.rotation.x += delta * 0.16;
+      meshRef.current.rotation.y += delta * 0.22;
+      meshRef.current.position.y = Math.sin(t * 0.55) * 0.35 + 1.2;
+    }
+    if (knotRef.current) {
+      knotRef.current.rotation.x = t * 0.12;
+      knotRef.current.rotation.y = t * 0.18;
+      knotRef.current.position.y = Math.cos(t * 0.45) * 0.5 - 1.6;
+    }
+  });
+
   return (
-    <mesh rotation={[-0.5, 0, 0]}>
-      <boxGeometry args={[4, 4, 4]} />
-      <meshStandardMaterial 
-        color="#18181B" 
-        opacity={0.3} 
-        transparent 
-        side={DoubleSide}
-      />
-    </mesh>
+    <>
+      <points ref={pointsRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.07}
+          vertexColors
+          transparent
+          opacity={0.85}
+          sizeAttenuation
+          depthWrite={false}
+        />
+      </points>
+
+      <mesh ref={meshRef} position={[4.5, 1.2, -3]}>
+        <icosahedronGeometry args={[1.7, 0]} />
+        <meshBasicMaterial
+          color="#FAFAFA"
+          wireframe
+          transparent
+          opacity={0.28}
+          side={DoubleSide}
+        />
+      </mesh>
+
+      <mesh ref={knotRef} position={[-5, -1.6, -5]}>
+        <torusKnotGeometry args={[1.1, 0.3, 140, 16]} />
+        <meshBasicMaterial color="#94A3B8" wireframe transparent opacity={0.16} />
+      </mesh>
+    </>
   );
 };
 
-// Floating particle component
-const FloatingParticle = ({ index }) => {
-  const x = (index % 5) * 1.5 - 3;
-  const y = Math.floor(index / 5) * 1.5 - 3;
-  
+// Text that reveals per-word on scroll into view
+const RevealText = ({ text, className = '' }) => (
+  <motion.span
+    className={`reveal-text ${className}`}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, margin: '-60px' }}
+    transition={{ staggerChildren: 0.035 }}
+  >
+    {text.split(' ').map((word, i) => (
+      <span className="reveal-word-mask" key={i}>
+        <motion.span
+          className="reveal-word"
+          variants={{
+            hidden: { y: '110%', opacity: 0 },
+            visible: {
+              y: '0%',
+              opacity: 1,
+              transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+            },
+          }}
+        >
+          {word}
+        </motion.span>
+      </span>
+    ))}
+  </motion.span>
+);
+
+// Number that counts up when scrolled into view
+const CountUp = ({ end, suffix = '', duration = 1.6 }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const motionValue = useMotionValue(0);
+  const rounded = useTransform(motionValue, (v) => Math.round(v).toLocaleString());
+
+  useEffect(() => {
+    if (inView) {
+      const controls = animate(motionValue, end, { duration, ease: 'easeOut' });
+      return controls.stop;
+    }
+  }, [inView, end, duration, motionValue]);
+
   return (
-    <mesh 
-      position={[x * 1.5, y * 1.5, -5]}
-      rotation={[0, index * 0.5, 0]}
+    <span ref={ref} className="stat-value">
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </span>
+  );
+};
+
+// Rotating role text in the hero
+const ROTATING_ROLES = [
+  'Full-Stack Engineer',
+  'Blockchain Developer',
+  'AI & LLM Integration',
+  'React / Next.js Specialist',
+];
+
+const RotatingRoles = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setIndex((i) => (i + 1) % ROTATING_ROLES.length),
+      2600
+    );
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <span className="rotating-roles">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={ROTATING_ROLES[index]}
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="rotating-role"
+        >
+          {ROTATING_ROLES[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
+
+// Stats measured in the two-month, five-product delivery review
+const SPRINT_STATS = [
+  { value: 5, suffix: '+2', label: 'Products & mobile apps shipped' },
+  { value: 510, suffix: 'K', label: 'Lines of TypeScript' },
+  { value: 970, suffix: '', label: 'API endpoints' },
+  { value: 7210, suffix: '', label: 'Automated test cases' },
+  { value: 732, suffix: '', label: 'Commits across 76 branches' },
+];
+
+const MARQUEE_ITEMS = [
+  'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'Solidity',
+  'PostgreSQL', 'Supabase', 'React Native', 'OpenAI', 'LangChain',
+  'Tailwind CSS', 'Docker', 'AWS', 'Web3',
+];
+
+// Tilt-on-hover wrapper for project cards
+const TiltCard = ({ children }) => {
+  const ref = useRef(null);
+  const rotateX = useSpring(useMotionValue(0), { stiffness: 220, damping: 22 });
+  const rotateY = useSpring(useMotionValue(0), { stiffness: 220, damping: 22 });
+
+  const handleMove = (e) => {
+    const rect = ref.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateX.set(-py * 9);
+    rotateY.set(px * 9);
+  };
+
+  const reset = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      className="tilt-card"
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      onMouseMove={handleMove}
+      onMouseLeave={reset}
     >
-      <sphereGeometry args={[0.1, 16, 16]} />
-      <meshStandardMaterial 
-        color="#F8FAFC" 
-        opacity={0.5} 
-        transparent
-      />
-    </mesh>
+      {children}
+    </motion.div>
   );
 };
 
@@ -62,6 +250,12 @@ const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [loading, setLoading] = useState(true);
+
+  const { scrollYProgress, scrollY } = useScroll();
+  const progressScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  // Parallax on the hero photo, driven by raw scroll position (no target ref)
+  const heroImgY = useTransform(scrollY, [0, 600], [0, 90]);
 
   // Animation variants
   const fadeIn = {
@@ -227,6 +421,20 @@ const Portfolio = () => {
         </div>
       ) : (
         <>
+          {/* Global animated WebGL background */}
+          <div className="webgl-bg" aria-hidden>
+            <Canvas
+              camera={{ position: [0, 0, 12], fov: 60 }}
+              dpr={[1, 1.75]}
+              gl={{ antialias: true, alpha: true }}
+            >
+              <ParticleField />
+            </Canvas>
+          </div>
+
+          {/* Scroll progress indicator */}
+          <motion.div className="scroll-progress" style={{ scaleX: progressScale }} />
+
           <header>
             <motion.a 
               href="/" 
@@ -314,68 +522,116 @@ const Portfolio = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span>Hello, I'm</span>
-              <h1 className="h1">Naeem Ashraf</h1>
-              <h2 className="h2">Blockchain Developer &amp; Full Stack Engineer</h2>
+              <span className="hero-eyebrow">Hello, I'm</span>
+              <h1 className="h1 hero-name" aria-label="Naeem Ashraf">
+                {'Naeem Ashraf'.split('').map((char, i) => (
+                  <motion.span
+                    key={i}
+                    className="hero-letter"
+                    initial={{ y: '110%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.8,
+                      delay: 0.25 + i * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </motion.span>
+                ))}
+              </h1>
+              <h2 className="h2 hero-roles">
+                <RotatingRoles />
+              </h2>
               <p className="about-text-expanded">
                 I'm a Full-Stack & Blockchain Developer with expertise in building decentralized applications, smart contracts, and modern web platforms. My work is centered around creating secure, scalable, and user-friendly digital solutions. With a strong foundation in web technologies and blockchain frameworks, I strive to deliver innovative products that combine performance, reliability, and seamless user experience.
               </p>
-              <div className="flex gap-4 mt-6">
+              <div className="flex gap-4 mt-6 hero-cta">
                 <a
                   href={cv}
                   target="_blank"
                   rel="noreferrer"
                   download="NaeemAshraf-Resume.pdf"
-                  className="btn btn-primary"
+                  className="btn btn-accent"
                 >
                   Download Resume
+                  <FiArrowUpRight />
                 </a>
-                <a href="#contact" className="btn btn-accent">
+                <a href="#contact" className="btn btn-outline">
                   Contact Me
                 </a>
               </div>
+              <div className="hero-scroll-hint" aria-hidden>
+                <span className="hero-scroll-line" />
+                Scroll to explore
+              </div>
             </motion.div>
             
-            <motion.div 
-              className="home-img"
-              initial={{ opacity: 0, scale: 0.9 }}
+            <motion.div
+              className="home-img-wrap"
+              initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              style={{ y: heroImgY }}
             >
-              <img 
-                src={mainImg} 
-                alt="Naeem Ashraf"
-                loading="eager" 
-                className="enhanced-image"
-              />
-              {/* WebGL canvas overlay */}
-              <Canvas 
-                style={{ 
-                  position: 'absolute', 
-                  top: 0, 
-                  left: 0, 
-                  width: '100%', 
-                  height: '100%', 
-                  zIndex: 0 
-                }}
-                camera={{ position: [0, 0, 10] }}
-              >
-                <ambientLight intensity={0.5} />
-                <directionalLight position={[5, 5, 5]} intensity={1} />
-                <OrbitControls 
-                  enableZoom={false} 
-                  enablePan={false} 
-                  autoRotate={true} 
-                  autoRotateSpeed={0.5}
+              <div className="home-img">
+                <img 
+                  src={mainImg} 
+                  alt="Naeem Ashraf"
+                  loading="eager" 
+                  className="enhanced-image"
                 />
-                <WebGLScene />
-                <FloatingParticle index={0} />
-                <FloatingParticle index={1} />
-                <FloatingParticle index={2} />
-                <FloatingParticle index={3} />
-                <FloatingParticle index={4} />
-              </Canvas>
+              </div>
+              {/* Floating orbit rings around the photo (CSS animation) */}
+              <span className="hero-ring hero-ring-1" aria-hidden />
+              <span className="hero-ring hero-ring-2" aria-hidden />
+              <span className="hero-badge" aria-hidden>
+                Open to work
+              </span>
             </motion.div>
+          </section>
+
+          {/* TECH MARQUEE */}
+          <div className="marquee" aria-hidden>
+            <div className="marquee-track">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+                <span className="marquee-item" key={i}>
+                  {item}
+                  <span className="marquee-dot" />
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* DELIVERY SPRINT STATS */}
+          <section className="sprint-stats" id="impact">
+            <motion.div
+              className="sprint-stats-head"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="sprint-eyebrow">Two months. Five products.</span>
+              <h2>
+                <RevealText text="Measured straight from the code and the trackers." />
+              </h2>
+            </motion.div>
+            <div className="sprint-stats-grid">
+              {SPRINT_STATS.map((stat, i) => (
+                <motion.div
+                  className="sprint-stat"
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: i * 0.09 }}
+                >
+                  <CountUp end={stat.value} suffix={stat.suffix} />
+                  <span className="stat-label">{stat.label}</span>
+                </motion.div>
+              ))}
+            </div>
           </section>
 
           {/* ABOUT & SKILLS COMBINED */}
@@ -401,14 +657,16 @@ const Portfolio = () => {
             </motion.div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map((project) => (
-                <div 
-                  key={project.id} 
-                  className="card cursor-pointer hover:shadow-2xl transition-all duration-500"
-                  onMouseEnter={() => {
-                    // subtle hover effect
-                  }}
+              {projects.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  className="card cursor-pointer transition-all duration-500"
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.55, delay: (i % 3) * 0.1 }}
                 >
+                  <TiltCard>
                   <a href={project.link} target="_blank" rel="noreferrer">
                     <div className="relative overflow-hidden rounded-t-2xl">
                       {project.image ? (
@@ -419,7 +677,7 @@ const Portfolio = () => {
                         />
                       ) : (
                         <div className="w-full h-64 flex items-center justify-center bg-gradient-to-br from-[#18181B] via-[#0C0C0C] to-[#3F3F46]">
-                          <span className="font-heading text-3xl font-extrabold tracking-tight text-light-text/70">
+                          <span className="project-placeholder-title font-heading font-extrabold tracking-tight text-light-text/70">
                             {project.title.split(' - ')[0]}
                           </span>
                         </div>
@@ -429,7 +687,7 @@ const Portfolio = () => {
                       </div>
                     </div>
                   </a>
-                  <div className="p-6 bg-[rgba(30,41,59,0.8)] backdrop-blur-sm rounded-b-2xl">
+                  <div className="p-6 bg-card backdrop-blur-sm rounded-b-2xl">
                     <a href={project.link} target="_blank" rel="noreferrer">
                       <h5 className="mb-3 text-xl font-bold tracking-tight text-foreground font-heading hover:text-accent transition-colors duration-300">
                         {project.title}
@@ -466,7 +724,8 @@ const Portfolio = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                  </TiltCard>
+                </motion.div>
               ))}
             </div>
           </section>
