@@ -294,7 +294,7 @@ const Portfolio = () => {
     {
       id: 12,
       title: "Hifzoon - Quran Hifz Academy",
-      description: "Online Quran Hifz and recitation academy for students, parents and teachers. Built the backend and web app with role-based dashboards, class scheduling and progress tracking. Invite-only platform with two-factor staff sign-in.",
+      description: "Online Quran Hifz and recitation academy for students, parents and teachers. Built the backend and web app with role-based dashboards, a synchronized Mushaf classroom, class scheduling and progress tracking.",
       link: "https://hifzoon.onrender.com/",
       image: hifzoonImg,
     },
