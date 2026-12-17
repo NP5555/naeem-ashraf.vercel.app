@@ -394,6 +394,10 @@ header {
   display: none;
   cursor: pointer;
   color: var(--color-foreground);
+  background: transparent;
+  border: 0;
+  padding: 0.25rem;
+  line-height: 1;
 }
 
 .navbar {

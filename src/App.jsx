@@ -1,19 +1,16 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   animate,
   motion,
   useInView,
   useMotionValue,
-  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
 import { FiArrowUpRight, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { SiMedium, SiUpwork } from 'react-icons/si';
-import { DoubleSide } from 'three';
 import AboutSkills from './components/AboutSkills';
 import AiExpertise from './components/AiExpertise';
 import cv from './assets/resume/resume.pdf';
@@ -41,84 +38,20 @@ import dappImg from './assets/img/dapp.jpg';
 
 import './index.css';
 
-// Full-viewport animated WebGL background: drifting particle field + wireframe objects
-const PARTICLE_COUNT = 1800;
+const WebGLBackground = lazy(() => import('./components/WebGLBackground'));
 
-const ParticleField = () => {
-  const pointsRef = useRef(null);
-  const meshRef = useRef(null);
-  const knotRef = useRef(null);
+// Keep the portfolio usable on browsers/devices where WebGL is unavailable.
+class WebGLErrorBoundary extends React.Component {
+  state = { failed: false };
 
-  const { positions, colors } = useMemo(() => {
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const colors = new Float32Array(PARTICLE_COUNT * 3);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 40;
-      positions[i3 + 1] = (Math.random() - 0.5) * 26;
-      positions[i3 + 2] = (Math.random() - 0.5) * 24 - 4;
-      const brightness = 0.25 + Math.random() * 0.75;
-      colors[i3] = brightness;
-      colors[i3 + 1] = brightness;
-      colors[i3 + 2] = brightness;
-    }
-    return { positions, colors };
-  }, []);
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
 
-  useFrame((state, delta) => {
-    const t = state.clock.elapsedTime;
-    const { pointer } = state;
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y = t * 0.035 + pointer.x * 0.25;
-      pointsRef.current.rotation.x = Math.sin(t * 0.08) * 0.12 - pointer.y * 0.18;
-    }
-    if (meshRef.current) {
-      meshRef.current.rotation.x += delta * 0.16;
-      meshRef.current.rotation.y += delta * 0.22;
-      meshRef.current.position.y = Math.sin(t * 0.55) * 0.35 + 1.2;
-    }
-    if (knotRef.current) {
-      knotRef.current.rotation.x = t * 0.12;
-      knotRef.current.rotation.y = t * 0.18;
-      knotRef.current.position.y = Math.cos(t * 0.45) * 0.5 - 1.6;
-    }
-  });
-
-  return (
-    <>
-      <points ref={pointsRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-          <bufferAttribute attach="attributes-color" args={[colors, 3]} />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.07}
-          vertexColors
-          transparent
-          opacity={0.85}
-          sizeAttenuation
-          depthWrite={false}
-        />
-      </points>
-
-      <mesh ref={meshRef} position={[4.5, 1.2, -3]}>
-        <icosahedronGeometry args={[1.7, 0]} />
-        <meshBasicMaterial
-          color="#FAFAFA"
-          wireframe
-          transparent
-          opacity={0.28}
-          side={DoubleSide}
-        />
-      </mesh>
-
-      <mesh ref={knotRef} position={[-5, -1.6, -5]}>
-        <torusKnotGeometry args={[1.1, 0.3, 140, 16]} />
-        <meshBasicMaterial color="#94A3B8" wireframe transparent opacity={0.16} />
-      </mesh>
-    </>
-  );
-};
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 // Text that reveals per-word on scroll into view
 const RevealText = ({ text, className = '' }) => (
@@ -502,16 +435,12 @@ const Portfolio = () => {
         </div>
       ) : (
         <>
-          {/* Global animated WebGL background */}
-          <div className="webgl-bg" aria-hidden>
-            <Canvas
-              camera={{ position: [0, 0, 12], fov: 60 }}
-              dpr={[1, 1.75]}
-              gl={{ antialias: true, alpha: true }}
-            >
-              <ParticleField />
-            </Canvas>
-          </div>
+          {/* Global animated WebGL background, code-split from the main bundle */}
+          <WebGLErrorBoundary>
+            <Suspense fallback={null}>
+              <WebGLBackground />
+            </Suspense>
+          </WebGLErrorBoundary>
 
           {/* Scroll progress indicator */}
           <motion.div className="scroll-progress" style={{ scaleX: progressScale }} />
@@ -520,6 +449,7 @@ const Portfolio = () => {
             <motion.a 
               href="/" 
               className="logo"
+              aria-label="Naeem Ashraf - back to home"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
@@ -528,14 +458,20 @@ const Portfolio = () => {
               <span className="text-muted-foreground">Ashraf</span>
             </motion.a>
             
-            <div
+            <button
+              type="button"
               className="bx bx-menu text-2xl"
               id="menu-icon"
               onClick={toggleMenu}
-            ></div>
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="primary-navigation"
+            ></button>
             
             <ul
+              id="primary-navigation"
               className={`navbar ${isMenuOpen ? "open" : ""}`}
+              aria-label="Primary navigation"
               onClick={() => setIsMenuOpen(false)}
             >
               <li>
@@ -583,17 +519,17 @@ const Portfolio = () => {
               animate="visible"
               variants={staggerContainer}
             >
-              <motion.a href="https://github.com/NP5555" target="_blank" rel="noreferrer" variants={fadeIn}>
-                <FiGithub />
+              <motion.a href="https://github.com/NP5555" target="_blank" rel="noreferrer" variants={fadeIn} aria-label="Naeem Ashraf on GitHub (opens in a new tab)">
+                <FiGithub aria-hidden="true" />
               </motion.a>
-              <motion.a href="https://medium.com/@ngs.naeemashraf" target="_blank" rel="noreferrer" variants={fadeIn}>
-                <SiMedium />
+              <motion.a href="https://medium.com/@ngs.naeemashraf" target="_blank" rel="noreferrer" variants={fadeIn} aria-label="Naeem Ashraf on Medium (opens in a new tab)">
+                <SiMedium aria-hidden="true" />
               </motion.a>
-              <motion.a href="https://www.linkedin.com/in/naeem-ashraf-242663190/" target="_blank" rel="noreferrer" variants={fadeIn}>
-                <FiLinkedin />
+              <motion.a href="https://www.linkedin.com/in/naeem-ashraf-242663190/" target="_blank" rel="noreferrer" variants={fadeIn} aria-label="Naeem Ashraf on LinkedIn (opens in a new tab)">
+                <FiLinkedin aria-hidden="true" />
               </motion.a>
-              <motion.a href="https://www.upwork.com/" target="_blank" rel="noreferrer" variants={fadeIn}>
-                <SiUpwork />
+              <motion.a href="https://www.upwork.com/" target="_blank" rel="noreferrer" variants={fadeIn} aria-label="Naeem Ashraf on Upwork (opens in a new tab)">
+                <SiUpwork aria-hidden="true" />
               </motion.a>
             </motion.div>
             
@@ -766,7 +702,7 @@ const Portfolio = () => {
                   transition={{ duration: 0.55, delay: (i % 3) * 0.1 }}
                 >
                   <TiltCard>
-                  <a href={project.link} target="_blank" rel="noreferrer">
+                  <a href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.title} (opens in a new tab)`}>
                     <div className="relative overflow-hidden rounded-t-2xl">
                       {project.image ? (
                         <img 
@@ -787,7 +723,7 @@ const Portfolio = () => {
                     </div>
                   </a>
                   <div className="p-6 bg-card backdrop-blur-sm rounded-b-2xl">
-                    <a href={project.link} target="_blank" rel="noreferrer">
+                    <a href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.title} (opens in a new tab)`}>
                       <h5 className="mb-3 text-xl font-bold tracking-tight text-foreground font-heading hover:text-accent transition-colors duration-300">
                         {project.title}
                       </h5>
@@ -803,6 +739,7 @@ const Portfolio = () => {
                         href={project.link}
                         target="_blank" 
                         rel="noreferrer"
+                        aria-label={`View ${project.title} (opens in a new tab)`}
                         className="inline-flex items-center px-4 py-2 text-sm font-medium text-center text-light-text bg-primary rounded-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30 transition-all duration-300"
                       >
                         View Project
@@ -924,8 +861,8 @@ const Portfolio = () => {
               transition={{ duration: 0.8 }}
             >
               © 2025 Naeem Ashraf. All Rights Reserved
-              <a href="https://github.com/NP5555" target="_blank" rel="noreferrer">
-                <FiGithub className="text-xl" />
+              <a href="https://github.com/NP5555" target="_blank" rel="noreferrer" aria-label="Naeem Ashraf on GitHub (opens in a new tab)">
+                <FiGithub className="text-xl" aria-hidden="true" />
               </a>
             </motion.p>
           </div>

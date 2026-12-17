@@ -40,6 +40,27 @@ const AboutSkills = () => {
     }
   };
 
+  const skills = [
+    { name: "HTML5", icon: <i className="bx bxl-html5" aria-hidden="true"></i> },
+    { name: "CSS3", icon: <SiCss3 aria-hidden="true" /> },
+    { name: "JavaScript", icon: <i className="bx bxl-javascript" aria-hidden="true"></i> },
+    { name: "React", icon: <i className="bx bxl-react" aria-hidden="true"></i> },
+    { name: "Next.js", icon: <SiNextdotjs aria-hidden="true" /> },
+    { name: "Solidity", icon: <SiSolidity aria-hidden="true" /> },
+    { name: "Node.js", icon: <SiNodedotjs aria-hidden="true" /> },
+    { name: "Tailwind CSS", icon: <SiTailwindcss aria-hidden="true" /> },
+    { name: "Postman", icon: <SiPostman aria-hidden="true" /> },
+    { name: "Amazon Web Services", icon: <SiAmazonwebservices aria-hidden="true" /> },
+    { name: "Supabase", icon: <SiSupabase aria-hidden="true" /> },
+    { name: "PostgreSQL", icon: <SiPostgresql aria-hidden="true" /> },
+    { name: "MongoDB", icon: <SiMongodb aria-hidden="true" /> },
+    { name: "Docker", icon: <SiDocker aria-hidden="true" /> },
+    { name: "GitHub", icon: <SiGithub aria-hidden="true" /> },
+    { name: "Figma", icon: <SiFigma aria-hidden="true" /> },
+    { name: "Sass", icon: <SiSass aria-hidden="true" /> },
+    { name: "TypeScript", icon: <SiTypescript aria-hidden="true" /> },
+  ];
+
   return (
     <section className="about-skills-combined" id="about">
       <div className="bg-grid"></div>
@@ -127,113 +148,13 @@ const AboutSkills = () => {
                 whileInView="visible"
                 viewport={{ once: true }}
               >
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <i className="bx bxl-html5"></i>
-                  </div>
-                </motion.div>
-
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiCss3 />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <i className="bx bxl-javascript"></i>
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <i className="bx bxl-react"></i>
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiNextdotjs />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiSolidity />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiNodedotjs />
-                  </div>
-                </motion.div>
-
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiTailwindcss />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiPostman />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiAmazonwebservices />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiSupabase />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiPostgresql />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiMongodb />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiDocker />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiGithub />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiFigma />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiSass />
-                  </div>
-                </motion.div>
-                
-                <motion.div className="bars-box compact" variants={fadeIn}>
-                  <div className="skill-icon">
-                    <SiTypescript />
-                  </div>
-                </motion.div>
+                {skills.map((skill) => (
+                  <motion.div className="bars-box compact" variants={fadeIn} key={skill.name}>
+                    <div className="skill-icon" role="img" aria-label={skill.name}>
+                      {skill.icon}
+                    </div>
+                  </motion.div>
+                ))}
               </motion.div>
             </div>
           </div>
