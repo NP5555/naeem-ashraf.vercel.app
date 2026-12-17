@@ -49,18 +49,26 @@ const AiExpertise = () => {
       title: "Stack awareness",
       text: "Comfortable across major providers, open weights on Hugging Face, local runs with Ollama, and classic ML tooling.",
     },
+    {
+      title: "Proven in production",
+      text: "These are working skills, not just experiments: I apply LLM integrations, retrieval and AI tooling in production products used by real people.",
+    },
+    {
+      title: "Agents & automation",
+      text: "I integrate OpenCode and Claude into development workflows, build social-media bots, and automate repetitive tasks and multi-step procedures.",
+    },
   ];
 
   const tiles = [
-    SiOpenai,
-    SiAnthropic,
-    SiHuggingface,
-    SiLangchain,
-    SiGooglegemini,
-    SiPytorch,
-    SiOllama,
-    SiTensorflow,
-    FiLayers,
+    { Icon: SiOpenai, name: "OpenAI" },
+    { Icon: SiAnthropic, name: "Anthropic Claude" },
+    { Icon: SiHuggingface, name: "Hugging Face" },
+    { Icon: SiLangchain, name: "LangChain" },
+    { Icon: SiGooglegemini, name: "Google Gemini" },
+    { Icon: SiPytorch, name: "PyTorch" },
+    { Icon: SiOllama, name: "Ollama" },
+    { Icon: SiTensorflow, name: "TensorFlow" },
+    { Icon: FiLayers, name: "AI frameworks and integration tools" },
   ];
 
   return (
@@ -109,10 +117,10 @@ const AiExpertise = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {tiles.map((Icon, index) => (
-              <motion.div className="bars-box compact" variants={fadeIn} key={index}>
-                <div className="skill-icon">
-                  <Icon />
+            {tiles.map(({ Icon, name }) => (
+              <motion.div className="bars-box compact" variants={fadeIn} key={name}>
+                <div className="skill-icon" role="img" aria-label={name}>
+                  <Icon aria-hidden="true" />
                 </div>
               </motion.div>
             ))}

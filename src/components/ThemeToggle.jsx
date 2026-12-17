@@ -5,7 +5,7 @@ const ThemeToggle = () => {
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    // This is just a visual toggle since we're maintaining a dark theme
+    // Theme toggle maintains dark mode visual
     // In a real implementation, this would toggle between light/dark modes
   }, [isDark]);
 
@@ -22,7 +22,7 @@ const ThemeToggle = () => {
       {isDark ? (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
-          className="h-6 w-6 text-primary" 
+          className="h-6 w-6 text-accent" 
           fill="none" 
           viewBox="0 0 24 24" 
           stroke="currentColor"
@@ -37,7 +37,7 @@ const ThemeToggle = () => {
       ) : (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
-          className="h-6 w-6 text-primary" 
+          className="h-6 w-6 text-accent" 
           fill="none" 
           viewBox="0 0 24 24" 
           stroke="currentColor"

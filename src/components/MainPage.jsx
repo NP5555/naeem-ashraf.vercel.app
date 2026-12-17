@@ -4,7 +4,6 @@ import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { SiMedium, SiUpwork } from "react-icons/si";
 import AboutSkills from "./AboutSkills";
 import AiExpertise from "./AiExpertise";
-import "../assets/css/style.css";
 
 // Images
 import MyImg from "../assets/img/main.jpeg";
