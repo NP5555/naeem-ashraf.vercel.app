@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -17,8 +18,8 @@ module.exports = {
         'muted-text': 'rgb(var(--muted-text) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
-        heading: ['Poppins', 'sans-serif'],
+        sans: ['Archivo', 'sans-serif'],
+        heading: ['Archivo', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {

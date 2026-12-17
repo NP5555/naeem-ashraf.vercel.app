@@ -69,8 +69,6 @@ const AboutSkills = () => {
             >
               <p>
                 I'm a Full-Stack & Blockchain Developer with hands-on experience delivering scalable, secure, and user-focused solutions. Over the years, I've provided development services to multiple companies, collaborated actively on GitHub projects, and successfully completed 20+ deployments across platforms like Render, Hostinger, and Netlify.
-<br></br>
-                My expertise spans building and developing modern web platforms that emphasize performance, security, and seamless user experience. I thrive on solving complex problems, optimizing workflows, and contributing to innovative projects that make an impact.
               </p>
               
               <motion.div 
@@ -81,24 +79,24 @@ const AboutSkills = () => {
                 viewport={{ once: true }}
               >
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiBriefcase className="info-box-icon text-primary text-xl" aria-hidden />
+                  <FiBriefcase className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>
                     Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
                   </span>
                 </motion.div>
 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiUser className="info-box-icon text-primary text-xl" aria-hidden />
+                  <FiUser className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>Muhammad Naeem Ashraf</span>
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiPhone className="info-box-icon text-primary text-xl" aria-hidden />
+                  <FiPhone className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>+92-303-3288667</span>
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiMail className="info-box-icon text-primary text-xl" aria-hidden />
+                  <FiMail className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>
                     <a href="mailto:ngs.naeemashraf@gmail.com">
                       ngs.naeemashraf@gmail.com
@@ -107,7 +105,7 @@ const AboutSkills = () => {
                 </motion.div>
                 
                 <motion.div className="info-box" variants={fadeIn}>
-                  <FiBriefcase className="info-box-icon text-primary text-xl" aria-hidden />
+                  <FiBriefcase className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>
                     Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
                   </span>
@@ -118,7 +116,7 @@ const AboutSkills = () => {
                 href="https://github.com/NP5555"
                 target="_blank"
                 rel="noreferrer"
-                className="btn"
+                className="btn btn-primary"
               >
                 More About Me
               </a>
