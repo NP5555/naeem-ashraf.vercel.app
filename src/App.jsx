@@ -18,6 +18,9 @@ import AboutSkills from './components/AboutSkills';
 import AiExpertise from './components/AiExpertise';
 import cv from './assets/resume/resume.pdf';
 
+import hifzoonImg from './assets/img/hifzoon.webp';
+import criczappImg from './assets/img/criczapp.webp';
+import caresaathImg from './assets/img/caresaath.webp';
 import mainImg from './assets/img/main.jpeg';
 import instaflowImg from './assets/img/instaflow.png';
 import hocBackendImg from './assets/img/hocbackend.png';
@@ -283,15 +286,17 @@ const Portfolio = () => {
   const projects = [
     {
       id: 11,
-      title: "CricApp - Cricket Scores & PSL Hub",
+      title: "CriczApp - Cricket Scores & PSL Hub",
       description: "Live cricket scores, news and a PSL hub for fans, editors and admins. Delivered the web app, API and data services during a two-month, five-product sprint at D Design Agency, with React Native mobile work started as well.",
-      link: "https://github.com/NP5555",
+      link: "https://criczapp.com/",
+      image: criczappImg,
     },
     {
       id: 12,
       title: "Hifzoon - Quran Hifz Academy",
-      description: "Online Quran Hifz and recitation academy for students, parents and teachers. Built the backend and web app with role-based dashboards, class scheduling and progress tracking.",
-      link: "https://github.com/NP5555",
+      description: "Online Quran Hifz and recitation academy for students, parents and teachers. Built the backend and web app with role-based dashboards, class scheduling and progress tracking. Invite-only platform with two-factor staff sign-in.",
+      link: "https://hifzoon.onrender.com/",
+      image: hifzoonImg,
     },
     {
       id: 13,
@@ -302,8 +307,9 @@ const Portfolio = () => {
     {
       id: 14,
       title: "CareSaath - Home Nursing Marketplace",
-      description: "Home nursing and physiotherapy marketplace connecting families with caregivers and admins. Shipped the backend and web app, with a React Native mobile app on a feature branch.",
-      link: "https://github.com/NP5555",
+      description: "Home nursing and physiotherapy marketplace connecting families with verified caregivers across Pakistan. Shipped the backend and web app, with OTP check-in, SOS protection and a React Native mobile app.",
+      link: "https://caresaath.onrender.com/",
+      image: caresaathImg,
     },
     {
       id: 15,
