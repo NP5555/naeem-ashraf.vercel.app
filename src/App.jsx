@@ -21,6 +21,7 @@ import cv from './assets/resume/resume.pdf';
 import hifzoonImg from './assets/img/hifzoon.webp';
 import criczappImg from './assets/img/criczapp.webp';
 import caresaathImg from './assets/img/caresaath.webp';
+import dhobiloImg from './assets/img/dhobilo.webp';
 import mainImg from './assets/img/main.jpeg';
 import instaflowImg from './assets/img/instaflow.png';
 import hocBackendImg from './assets/img/hocbackend.png';
@@ -314,8 +315,9 @@ const Portfolio = () => {
     {
       id: 15,
       title: "Dhobilo - Laundry Aggregator",
-      description: "Laundry and dry-cleaning aggregator for customers, vendors and riders. Built the backend and started the web app, designed Pakistan-first with PKR and local payment rails (JazzCash, Easypaisa, Raast, COD).",
+      description: "Laundry and dry-cleaning aggregator for customers, vendors and riders. Built the backend and admin dashboard with live orders, GMV and revenue tracking, vendor approvals and payout queues - designed Pakistan-first with PKR and local payment rails (JazzCash, Easypaisa, Raast, COD).",
       link: "https://github.com/NP5555",
+      image: dhobiloImg,
     },
     {
       id: 1,
