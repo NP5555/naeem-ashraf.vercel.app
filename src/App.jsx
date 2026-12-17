@@ -199,7 +199,15 @@ const RotatingRoles = () => {
   );
 };
 
-// Stats measured in the two-month, five-product delivery review
+// Real numbers from the GitHub profile (github.com/NP5555)
+const GITHUB_STATS = [
+  { value: 10939, suffix: '+', label: 'Commits across all repositories' },
+  { value: 75, suffix: '', label: 'Public repositories' },
+  { value: 59, suffix: '', label: 'JavaScript & TypeScript projects' },
+  { value: 4, suffix: '', label: 'Years shipping on GitHub' },
+];
+
+// Measured in the two-month, five-product delivery review
 const SPRINT_STATS = [
   { value: 5, suffix: '+2', label: 'Products & mobile apps shipped' },
   { value: 510, suffix: 'K', label: 'Lines of TypeScript' },
@@ -603,7 +611,7 @@ const Portfolio = () => {
             </div>
           </div>
 
-          {/* DELIVERY SPRINT STATS */}
+          {/* GITHUB + DELIVERY STATS */}
           <section className="sprint-stats" id="impact">
             <motion.div
               className="sprint-stats-head"
@@ -612,11 +620,29 @@ const Portfolio = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="sprint-eyebrow">Two months. Five products.</span>
+              <span className="sprint-eyebrow">By the numbers</span>
               <h2>
-                <RevealText text="Measured straight from the code and the trackers." />
+                <RevealText text="Real work, measured in code." />
               </h2>
             </motion.div>
+
+            <div className="sprint-stats-grid github-stats-grid">
+              {GITHUB_STATS.map((stat, i) => (
+                <motion.div
+                  className="sprint-stat"
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: i * 0.09 }}
+                >
+                  <CountUp end={stat.value} suffix={stat.suffix} />
+                  <span className="stat-label">{stat.label}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <p className="sprint-subhead">Two months. Five products. One delivery sprint.</p>
             <div className="sprint-stats-grid">
               {SPRINT_STATS.map((stat, i) => (
                 <motion.div

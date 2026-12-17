@@ -419,7 +419,7 @@ header {
 /* Sections */
 section {
   position: relative;
-  padding: 6.5rem 2rem;
+  padding: 4rem 2rem;
   overflow: hidden;
 }
 
@@ -618,7 +618,7 @@ section {
   position: relative;
   z-index: 1;
   text-align: center;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .heading span {
@@ -660,7 +660,7 @@ section {
 /* About + skills */
 .about-skills-combined {
   position: relative;
-  padding: 6.5rem 2rem;
+  padding: 4rem 2rem;
   overflow: hidden;
 }
 
@@ -671,12 +671,12 @@ section {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 5.5rem;
+  gap: 3rem;
 }
 
 .combined-section .heading {
   text-align: left;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .combined-section .heading h2 {
@@ -763,7 +763,7 @@ section {
 /* AI & LLM section */
 .ai-expertise {
   position: relative;
-  padding: 6.5rem 2rem;
+  padding: 4rem 2rem;
   overflow: hidden;
 }
 
@@ -1092,14 +1092,14 @@ section,
 .sprint-stats {
   position: relative;
   z-index: 2;
-  padding: 5.5rem 2rem;
+  padding: 3.5rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .sprint-stats-head {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .sprint-eyebrow {
@@ -1139,6 +1139,20 @@ section,
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 1rem;
+}
+
+.github-stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.sprint-subhead {
+  margin: 2.5rem 0 1.5rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
 }
 
 .sprint-stat {
@@ -1281,7 +1295,7 @@ header {
   section,
   .about-skills-combined,
   .ai-expertise {
-    padding: 5rem 1.25rem;
+    padding: 3rem 1.25rem;
   }
 
   .input-group {
