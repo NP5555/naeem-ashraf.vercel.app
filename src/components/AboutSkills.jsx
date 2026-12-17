@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FiUser, FiPhone, FiMail, FiBriefcase } from "react-icons/fi";
+import { FiMail, FiBriefcase } from "react-icons/fi";
 import {
   SiPostman,
   SiAmazonwebservices,
@@ -80,21 +80,9 @@ const AboutSkills = () => {
               >
                 <motion.div className="info-box" variants={fadeIn}>
                   <FiBriefcase className="info-box-icon text-accent text-xl" aria-hidden />
-                  <span>
-                    Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
-                  </span>
+                  <span>Senior Team Lead at DDesignAgency</span>
                 </motion.div>
 
-                <motion.div className="info-box" variants={fadeIn}>
-                  <FiUser className="info-box-icon text-accent text-xl" aria-hidden />
-                  <span>Muhammad Naeem Ashraf</span>
-                </motion.div>
-                
-                <motion.div className="info-box" variants={fadeIn}>
-                  <FiPhone className="info-box-icon text-accent text-xl" aria-hidden />
-                  <span>+92-303-3288667</span>
-                </motion.div>
-                
                 <motion.div className="info-box" variants={fadeIn}>
                   <FiMail className="info-box-icon text-accent text-xl" aria-hidden />
                   <span>
