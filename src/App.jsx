@@ -22,6 +22,7 @@ import hifzoonImg from './assets/img/hifzoon.webp';
 import criczappImg from './assets/img/criczapp.webp';
 import caresaathImg from './assets/img/caresaath.webp';
 import dhobiloImg from './assets/img/dhobilo.webp';
+import smartHomeImg from './assets/img/smart-home.webp';
 import mainImg from './assets/img/main.jpeg';
 import instaflowImg from './assets/img/instaflow.png';
 import hocBackendImg from './assets/img/hocbackend.png';
@@ -302,8 +303,9 @@ const Portfolio = () => {
     {
       id: 13,
       title: "Smart Home Maintenance",
-      description: "Home-repair marketplace with verified payouts for home owners, tradesmen and staff. Delivered the backend and web app, including job matching, payment flows and admin tooling.",
+      description: "Home-repair marketplace with verified payouts for home owners, tradesmen and staff. Delivered the backend and web app, including job matching, service booking, payment flows and admin tooling.",
       link: "https://github.com/NP5555",
+      image: smartHomeImg,
     },
     {
       id: 14,
