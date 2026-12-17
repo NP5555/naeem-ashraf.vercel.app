@@ -23,6 +23,10 @@ import criczappImg from './assets/img/criczapp.webp';
 import caresaathImg from './assets/img/caresaath.webp';
 import dhobiloImg from './assets/img/dhobilo.webp';
 import smartHomeImg from './assets/img/smart-home.webp';
+import binanceBotImg from './assets/img/binance-bot.webp';
+import igBotImg from './assets/img/ig-bot.webp';
+import slamImg from './assets/img/slam.webp';
+import solevibeImg from './assets/img/solevibe.webp';
 import mainImg from './assets/img/main.jpeg';
 import instaflowImg from './assets/img/instaflow.png';
 import hocBackendImg from './assets/img/hocbackend.png';
@@ -263,6 +267,11 @@ const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [loading, setLoading] = useState(true);
+  const [contactStatus] = useState(() => (
+    new URLSearchParams(window.location.search).get('contact') === 'success'
+      ? 'success'
+      : 'idle'
+  ));
 
   const { scrollYProgress, scrollY } = useScroll();
   const progressScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -284,12 +293,13 @@ const Portfolio = () => {
     }
   };
 
-  // Projects data
+  // Projects data; tech tags reflect the stack described for each build
   const projects = [
     {
       id: 11,
       title: "CriczApp - Cricket Scores & PSL Hub",
       description: "Live cricket scores, news and a PSL hub for fans, editors and admins. Delivered the web app, API and data services during a two-month, five-product sprint at D Design Agency, with React Native mobile work started as well.",
+      tech: ["TypeScript", "Web App", "REST API", "React Native"],
       link: "https://criczapp.com/",
       image: criczappImg,
     },
@@ -297,6 +307,7 @@ const Portfolio = () => {
       id: 12,
       title: "Hifzoon - Quran Hifz Academy",
       description: "Online Quran Hifz and recitation academy for students, parents and teachers. Built the backend and web app with role-based dashboards, a synchronized Mushaf classroom, class scheduling and progress tracking.",
+      tech: ["TypeScript", "Web App", "Role-based Auth", "REST API"],
       link: "https://hifzoon.onrender.com/",
       image: hifzoonImg,
     },
@@ -304,13 +315,15 @@ const Portfolio = () => {
       id: 13,
       title: "Smart Home Maintenance",
       description: "Home-repair marketplace with verified payouts for home owners, tradesmen and staff. Delivered the backend and web app, including job matching, service booking, payment flows and admin tooling.",
-      link: "https://github.com/NP5555",
+      tech: ["TypeScript", "Turborepo", "Web App", "REST API"],
+      link: "https://github.com/NP5555/Smart-Home-Maintenance-Service",
       image: smartHomeImg,
     },
     {
       id: 14,
       title: "CareSaath - Home Nursing Marketplace",
       description: "Home nursing and physiotherapy marketplace connecting families with verified caregivers across Pakistan. Shipped the backend and web app, with OTP check-in, SOS protection and a React Native mobile app.",
+      tech: ["TypeScript", "Web App", "OTP Auth", "React Native"],
       link: "https://caresaath.onrender.com/",
       image: caresaathImg,
     },
@@ -318,13 +331,54 @@ const Portfolio = () => {
       id: 15,
       title: "Dhobilo - Laundry Aggregator",
       description: "Laundry and dry-cleaning aggregator for customers, vendors and riders. Built the backend and admin dashboard with live orders, GMV and revenue tracking, vendor approvals and payout queues - designed Pakistan-first with PKR and local payment rails (JazzCash, Easypaisa, Raast, COD).",
+      tech: ["TypeScript", "Admin Dashboard", "REST API", "Payments"],
       link: "https://github.com/NP5555",
       image: dhobiloImg,
+    },
+    {
+      id: 16,
+      title: "AI Binance Trader Bot",
+      description: "Approval-first Binance Spot trading bot with live market scanning, RSI/EMA strategy signals, risk limits, backtesting and a real-time trade journal. Includes human approve/reject controls, dry-run mode and a live Vercel dashboard backed by a Python bot/API.",
+      tech: ["Python", "Binance Spot API", "RSI / EMA", "Vercel", "Oracle VPS"],
+      link: "https://binance-trader-np.vercel.app/",
+      image: binanceBotImg,
+    },
+    {
+      id: 17,
+      title: "IG Bot - AI Instagram Automation",
+      description: "Scheduled Node.js automation that generates AI carousel copy and images, uploads them to Cloudinary and publishes through the Meta Graph API. Supports themed and history-topic modes, approval workflows, retries, token refresh and Telegram failure alerts.",
+      tech: ["Node.js", "Cloudflare Workers AI", "Meta Graph API", "Cloudinary", "Gemini"],
+      link: "https://github.com/NP5555/ig-bot",
+      image: igBotImg,
+    },
+    {
+      id: 18,
+      title: "PromptToInvoice - AI Invoice Generator",
+      description: "AI-powered invoice generator for US and European businesses. Turns natural-language prompts into invoices with Gemini, with Clerk authentication, invoice CRUD, business profiles, USD/EUR support and an analytics dashboard.",
+      tech: ["React", "Node.js", "MongoDB", "Gemini", "Clerk"],
+      link: "https://github.com/NP5555/PromptToInvoice",
+    },
+    {
+      id: 19,
+      title: "Slam - Local Dev Services Control Room",
+      description: "Electron desktop control room for local development services. Discovers web servers, databases, caches and containers, maps them to their projects, and provides safe process/container stops plus rebuildable-cache cleanup.",
+      tech: ["Electron", "JavaScript", "Node.js", "Linux", "Docker"],
+      link: "https://github.com/NP5555/slam",
+      image: slamImg,
+    },
+    {
+      id: 20,
+      title: "SoleVibe - Storefront & Unified CRM",
+      description: "Custom footwear e-commerce storefront and CRM with product variants, inventory, COD/bank/online checkout, returns and exchanges, customer profiles, coupons, analytics and immutable audit logs.",
+      tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "TypeScript"],
+      link: "https://github.com/NP5555/solevibe",
+      image: solevibeImg,
     },
     {
       id: 1,
       title: "InstaFlow - AI-powered Instagram Management",
       description: "Developed InstaFlow, an AI-powered Instagram management platform that helps users automate their Instagram activities using an intelligent agent. The application enables scheduling posts, analyzing engagement, and optimizing content strategy. Built with Next.js, Supabase, and integrated with Instagram API.",
+      tech: ["Next.js", "Supabase", "Instagram API", "AI Agent"],
       link: "https://github.com/NP5555",
       image: instaflowImg
     },
@@ -332,6 +386,7 @@ const Portfolio = () => {
       id: 2,
       title: "House Owner Club Backend",
       description: "Built the backend infrastructure for House Owner Club using NestJS and PostgreSQL. The system features JWT authentication, database migrations, and integration with Pinata IPFS for decentralized storage. Provides instant feedback and excellent developer experience, optimized deployment on Render.",
+      tech: ["NestJS", "PostgreSQL", "JWT", "Pinata IPFS"],
       link: "https://github.com/NP5555",
       image: hocBackendImg
     },
@@ -339,6 +394,7 @@ const Portfolio = () => {
       id: 3,
       title: "Blockchain Chess Arena",
       description: "Created a decentralized, play-to-earn chess platform on blockchain. Blockchain Chess Arena allows users to play chess while earning cryptocurrency, combining strategic gameplay with blockchain rewards. Implements smart contracts for secure transactions, player matching, and reward distribution.",
+      tech: ["Solidity", "Smart Contracts", "Web3", "Play-to-Earn"],
       link: "https://github.com/NP5555",
       image: chessImg
     },
@@ -346,6 +402,7 @@ const Portfolio = () => {
       id: 4,
       title: "Home Owner Club",
       description: "Developed Home Owner Club, a platform built for everyone who wants to participate in the international property and real estate market. Connects property buyers, sellers, and investors worldwide with tools for property listing, searching, and investment analysis. Features user authentication, property management, interactive maps, messaging system, and payment processing.",
+      tech: ["React", "Maps", "Payments", "Real Estate"],
       link: "https://myhoc.io",
       image: hocImg
     },
@@ -353,6 +410,7 @@ const Portfolio = () => {
       id: 5,
       title: "MAAKDREAM Construction Website",
       description: "Professional React-based website for MAAKDREAM, a construction company working with the government in Lahore. Showcases their portfolio of construction projects, services offered, and company information. Features interactive project gallery, service descriptions, team profiles, and contact forms.",
+      tech: ["React", "Responsive UI", "Project Gallery"],
       link: "https://maakdream.com",
       image: maakdreamImg
     },
@@ -360,6 +418,7 @@ const Portfolio = () => {
       id: 6,
       title: "Pawsure - Dog Lovers Community",
       description: "React Native mobile application for dog lovers community called 'Pawsure'. Provides a platform for dog owners to connect, share experiences, find dog-friendly locations, and access pet care resources. Features user profiles, social feed, event scheduling, photo sharing, and real-time notifications. Cross-platform for iOS and Android.",
+      tech: ["React Native", "iOS", "Android", "Social Feed"],
       link: "https://www.paw-sure.com",
       image: pawsureImg
     },
@@ -367,6 +426,7 @@ const Portfolio = () => {
       id: 7,
       title: "DataRopes.ai",
       description: "Built modern and responsive platform on Webflow, translating design requirements into a fully functional website with optimized user experience, custom animations, and seamless navigation. Leveraged Webflow's CMS capabilities for easy content management and updates.",
+      tech: ["Webflow", "CMS", "Responsive UI", "Animations"],
       link: "https://www.dataropes.ai/scandinavian-biolabs",
       image: dataropesImg
     },
@@ -374,6 +434,7 @@ const Portfolio = () => {
       id: 8,
       title: "NFT Minting Platform",
       description: "Comprehensive NFT minting platform built with React and Solidity. Integrated with ERC-721 smart contracts, allowing users to create, mint, and trade NFTs on the Ethereum blockchain. Features MetaMask wallet integration, IPFS storage for digital assets, and responsive UI/UX design.",
+      tech: ["React", "Solidity", "ERC-721", "MetaMask", "IPFS"],
       link: "https://github.com/NP5555",
       image: ethermintImg
     },
@@ -381,6 +442,7 @@ const Portfolio = () => {
       id: 9,
       title: "Blockchain Wallet Integration",
       description: "Secure cryptocurrency wallet application supporting multiple blockchain networks. Built with React Native for cross-platform functionality. Implements industry-standard security protocols for private key management, transaction signing, and secure storage. Integrated with Web3.js for blockchain interactions.",
+      tech: ["React Native", "Web3.js", "Multi-chain", "Security"],
       link: "https://github.com/NP5555",
       image: walletImg
     },
@@ -388,6 +450,7 @@ const Portfolio = () => {
       id: 10,
       title: "DeFi Application",
       description: "Decentralized finance application built on Ethereum using Solidity smart contracts and React. Allows users to stake tokens, participate in liquidity pools, and earn yields through smart contract interactions. Features real-time blockchain data feeds and gas optimization for efficient transactions.",
+      tech: ["React", "Solidity", "Ethereum", "Smart Contracts"],
       link: "https://github.com/NP5555",
       image: dappImg
     },
@@ -730,6 +793,11 @@ const Portfolio = () => {
                       </h5>
                     </a>
                     <p className="mb-4 font-normal text-muted-text line-clamp-3 text-sm">{project.description}</p>
+                    <ul className="project-tech" aria-label={`${project.title} technologies`}>
+                      {project.tech.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                     <div className="flex justify-between items-center">
                       <a
                         href={project.link}
@@ -790,47 +858,59 @@ const Portfolio = () => {
               transition={{ duration: 0.8 }}
             >
               <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="e328686c-026c-409e-a26b-5e4472fada65" />
+                <input type="hidden" name="from_name" value="Naeem Ashraf Portfolio" />
                 <input
                   type="hidden"
-                  name="access_key"
-                  value="YOUR_ACCESS_KEY_HERE"
+                  name="redirect"
+                  value={`${window.location.origin}/?contact=success#contact`}
                 />
-                
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+
                 <div className="input-group">
-                <input
-                  type="text"
-                  name="name"
+                  <input
+                    type="text"
+                    name="name"
                     placeholder="Your Name"
-                  required
-                />
-                <input
-                  type="email"
-                  name="email"
-                    placeholder="Your Email"
+                    aria-label="Your name"
+                    autoComplete="name"
                     required
-                />
+                  />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    aria-label="Your email"
+                    autoComplete="email"
+                    required
+                  />
                 </div>
-                
+
                 <input
                   type="text"
                   name="subject"
                   placeholder="Subject"
+                  aria-label="Subject"
                   required
                 />
-                
+
                 <textarea
                   name="message"
                   placeholder="Your Message"
+                  aria-label="Your message"
                   rows="6"
                   required
                 ></textarea>
-                
-                <button
-                  type="submit"
-                  className="btn w-full sm:w-auto"
-                >
+
+                <button type="submit" className="btn w-full sm:w-auto">
                   Send Message
                 </button>
+
+                {contactStatus === 'success' && (
+                  <p className="contact-status success" role="status" aria-live="polite">
+                    Message sent successfully. Thanks for reaching out!
+                  </p>
+                )}
               </form>
             </motion.div>
           </section>

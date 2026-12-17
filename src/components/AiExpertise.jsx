@@ -49,6 +49,14 @@ const AiExpertise = () => {
       title: "Stack awareness",
       text: "Comfortable across major providers, open weights on Hugging Face, local runs with Ollama, and classic ML tooling.",
     },
+    {
+      title: "Proven in production",
+      text: "These are working skills, not just experiments: I apply LLM integrations, retrieval and AI tooling in production products used by real people.",
+    },
+    {
+      title: "Agents & automation",
+      text: "I integrate OpenCode and Claude into development workflows, build social-media bots, and automate repetitive tasks and multi-step procedures.",
+    },
   ];
 
   const tiles = [

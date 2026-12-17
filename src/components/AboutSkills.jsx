@@ -103,13 +103,6 @@ const AboutSkills = () => {
                     </a>
                   </span>
                 </motion.div>
-                
-                <motion.div className="info-box" variants={fadeIn}>
-                  <FiBriefcase className="info-box-icon text-accent text-xl" aria-hidden />
-                  <span>
-                    Senior Full Stack Engineer at <a href="https://fusecode.asia/" target="_blank" rel="noreferrer">Fusecode.asia</a>
-                  </span>
-                </motion.div>
               </motion.div>
               
               <a
